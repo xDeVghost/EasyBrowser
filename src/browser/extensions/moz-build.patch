@@ -1,0 +1,11 @@
+diff --git a/browser/extensions/moz.build b/browser/extensions/moz.build
+--- a/browser/extensions/moz.build
++++ b/browser/extensions/moz.build
+@@ -3,6 +3,7 @@
+ # file, You can obtain one at http://mozilla.org/MPL/2.0/.
+ 
+ DIRS += [
++    "easybrowser-core",
+     "formautofill",
+     "ipp-activator",
+     "webcompat",

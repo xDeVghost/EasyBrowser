@@ -1,0 +1,173 @@
+[
+  {
+    "namespace": "easyBrowser",
+    "events": [
+      {
+        "name": "onNetworkProgress",
+        "type": "function",
+        "parameters": [
+          {
+            "name": "status",
+            "type": "object",
+            "additionalProperties": true
+          }
+        ]
+      },
+      {
+        "name": "onSpeechProgress",
+        "type": "function",
+        "parameters": [
+          {
+            "name": "progress",
+            "type": "object",
+            "additionalProperties": true
+          }
+        ]
+      },
+      {
+        "name": "onTelegramProgress",
+        "type": "function",
+        "parameters": [
+          {
+            "name": "progress",
+            "type": "object",
+            "additionalProperties": true
+          }
+        ]
+      },
+      {
+        "name": "onVpnStatus",
+        "type": "function",
+        "parameters": [
+          {
+            "name": "status",
+            "type": "object",
+            "additionalProperties": true
+          }
+        ]
+      }
+    ],
+    "functions": [
+      { "name": "getQuickServices", "type": "function", "async": true, "parameters": [] },
+      { "name": "getServiceCatalog", "type": "function", "async": true, "parameters": [] },
+      {
+        "name": "saveQuickServices",
+        "type": "function",
+        "async": true,
+        "parameters": [
+          {
+            "name": "services",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": { "type": "string" },
+                "url": { "type": "string" }
+              },
+              "additionalProperties": false
+            }
+          }
+        ]
+      },
+      { "name": "getHelpConfig", "type": "function", "async": true, "parameters": [] },
+      { "name": "getSearchMode", "type": "function", "async": true, "parameters": [] },
+      {
+        "name": "setSearchMode",
+        "type": "function",
+        "async": true,
+        "parameters": [
+          { "name": "mode", "type": "string" }
+        ]
+      },
+      { "name": "getVpnStatus", "type": "function", "async": true, "parameters": [] },
+      {
+        "name": "setCustomVpnKey",
+        "type": "function",
+        "async": true,
+        "parameters": [
+          { "name": "uri", "type": "string" }
+        ]
+      },
+      {
+        "name": "setCustomVpnEnabled",
+        "type": "function",
+        "async": true,
+        "parameters": [
+          { "name": "enabled", "type": "boolean" }
+        ]
+      },
+      { "name": "deleteCustomVpnKey", "type": "function", "async": true, "parameters": [] },
+      { "name": "resetVpnToWarp", "type": "function", "async": true, "parameters": [] },
+      {
+        "name": "openFrozenChildTab",
+        "type": "function",
+        "async": true,
+        "parameters": [
+          { "name": "url", "type": "string" }
+        ]
+      },
+      { "name": "getTelegramConfig", "type": "function", "async": true, "parameters": [] },
+      {
+        "name": "prepareYouTubeForTelegramWeb",
+        "type": "function",
+        "async": true,
+        "parameters": [
+          {
+            "name": "payload",
+            "type": "object",
+            "properties": {
+              "url": { "type": "string" },
+              "title": { "type": "string", "optional": true },
+              "target": { "type": "string", "optional": true }
+            },
+            "additionalProperties": false
+          }
+        ]
+      },
+      { "name": "getPendingTelegramVideo", "type": "function", "async": true, "parameters": [] },
+      {
+        "name": "consumePendingTelegramVideo",
+        "type": "function",
+        "async": true,
+        "parameters": [
+          { "name": "id", "type": "string", "optional": true }
+        ]
+      },
+      { "name": "cancelPendingTelegramVideo", "type": "function", "async": true, "parameters": [] },
+      { "name": "cancelActiveTelegramDownload", "type": "function", "async": true, "parameters": [] },
+      {
+        "name": "sendYouTubeToTelegram",
+        "type": "function",
+        "async": true,
+        "parameters": [
+          {
+            "name": "payload",
+            "type": "object",
+            "properties": {
+              "url": { "type": "string" },
+              "title": { "type": "string", "optional": true },
+              "chatId": { "type": "string" }
+            },
+            "additionalProperties": false
+          }
+        ]
+      },
+      { "name": "getNetworkStatus", "type": "function", "async": true, "parameters": [] },
+      { "name": "diagnoseAndFixNetwork", "type": "function", "async": true, "parameters": [] },
+      { "name": "dismissNetworkNotice", "type": "function", "async": true, "parameters": [] },
+      {
+        "name": "runNetworkSetup",
+        "type": "function",
+        "async": true,
+        "parameters": [
+          {
+            "name": "options",
+            "type": "object",
+            "optional": true,
+            "additionalProperties": true
+          }
+        ]
+      }
+    ]
+  }
+]

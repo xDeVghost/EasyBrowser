@@ -1,0 +1,20 @@
+MOZ_SRC_FILES += [
+    "EasyBrowserCerts.sys.mjs",
+    "EasyBrowserConfig.sys.mjs",
+    "EasyBrowserProcesses.sys.mjs",
+    "EasyBrowserRouting.sys.mjs",
+    "EasyBrowserShell.sys.mjs",
+    "EasyBrowserStartup.sys.mjs",
+    "EasyBrowserTelegram.sys.mjs",
+    "EasyBrowserZapret.sys.mjs",
+]
+
+FINAL_TARGET_FILES.easybrowser.certs += [
+    "certs/Russian_Trusted_Root_CA.cer",
+    "certs/Russian_Trusted_Sub_CA.cer",
+    "certs/Russian_Trusted_Sub_CA_2024.cer",
+]
+
+FINAL_TARGET_FILES.easybrowser.zapret += [
+    "zapret/strategies.json",
+]

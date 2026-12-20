@@ -1,0 +1,222 @@
+/* EasyBrowser Stage 6: YouTube -> Telegram 1-click send button and modal */
+
+#eb-yt-tg-bar {
+  margin: 14px 0 12px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+#eb-yt-tg-bar.eb-yt-tg-floating {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 2147483640;
+  margin: 0;
+}
+
+#eb-yt-tg-send-btn,
+#eb-yt-wa-send-btn {
+  appearance: none;
+  min-height: 54px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 999px;
+  background: #0088cc;
+  color: #ffffff;
+  font: 700 18px/1.2 system-ui, -apple-system, "Segoe UI", sans-serif;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  box-shadow: 0 10px 24px rgba(0, 136, 204, 0.34);
+  transition: background-color 0.16s ease, transform 0.12s ease, box-shadow 0.2s ease;
+}
+
+#eb-yt-tg-send-btn:hover,
+#eb-yt-tg-send-btn:focus-visible {
+  background: #0075b0;
+  box-shadow: 0 14px 30px rgba(0, 136, 204, 0.44);
+  outline: none;
+}
+
+#eb-yt-wa-send-btn {
+  background: #20b858;
+  box-shadow: 0 10px 24px rgba(32, 184, 88, 0.34);
+}
+
+#eb-yt-wa-send-btn:hover,
+#eb-yt-wa-send-btn:focus-visible {
+  background: #199f4a;
+  box-shadow: 0 14px 30px rgba(32, 184, 88, 0.44);
+  outline: none;
+}
+
+#eb-yt-tg-send-btn:active,
+#eb-yt-wa-send-btn:active {
+  transform: scale(0.97);
+}
+
+#eb-yt-tg-send-btn svg,
+#eb-yt-wa-send-btn svg {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+/* Modal overlay */
+#eb-yt-tg-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(15, 18, 28, 0.56);
+  backdrop-filter: blur(8px);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+#eb-yt-tg-overlay[hidden] {
+  display: none !important;
+}
+
+.eb-yt-tg-card {
+  width: min(520px, 100%);
+  max-height: 86vh;
+  overflow-y: auto;
+  border-radius: 24px;
+  padding: 26px 28px;
+  background: #ffffff;
+  color: #1d1d1f;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.34);
+  box-sizing: border-box;
+}
+
+@media (prefers-color-scheme: dark) {
+  .eb-yt-tg-card {
+    background: #23252e;
+    color: #f4f4f7;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+  }
+}
+
+.eb-yt-tg-card h2 {
+  margin: 0 0 8px;
+  font: 700 24px/1.25 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.eb-yt-tg-video-title {
+  margin: 0 0 18px;
+  font: 500 16px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
+  opacity: 0.72;
+}
+
+.eb-yt-tg-contacts {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.eb-yt-tg-contact-btn {
+  appearance: none;
+  width: 100%;
+  min-height: 58px;
+  padding: 0 20px;
+  border-radius: 16px;
+  border: 1.5px solid rgba(0, 136, 204, 0.28);
+  background: rgba(0, 136, 204, 0.08);
+  color: inherit;
+  font: 700 20px/1.2 system-ui, -apple-system, "Segoe UI", sans-serif;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+}
+
+.eb-yt-tg-contact-btn:hover {
+  background: rgba(0, 136, 204, 0.16);
+  border-color: #0088cc;
+}
+
+.eb-yt-tg-contact-btn:active {
+  transform: scale(0.98);
+}
+
+.eb-yt-tg-contact-btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.eb-yt-tg-empty {
+  margin: 0 0 16px;
+  padding: 16px;
+  border-radius: 14px;
+  background: rgba(128, 128, 128, 0.12);
+  font: 500 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.eb-yt-tg-status-box {
+  margin-top: 14px;
+}
+
+.eb-yt-tg-status-box[hidden] {
+  display: none !important;
+}
+
+.eb-yt-tg-status-text {
+  margin: 0 0 10px;
+  font: 600 18px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.eb-yt-tg-status-text.is-error {
+  color: #d93829;
+}
+
+.eb-yt-tg-status-text.is-done {
+  color: #16a34a;
+}
+
+.eb-yt-tg-progress-track {
+  width: 100%;
+  height: 14px;
+  border-radius: 999px;
+  background: rgba(128, 128, 128, 0.22);
+  overflow: hidden;
+}
+
+.eb-yt-tg-progress-fill {
+  width: 0%;
+  height: 100%;
+  border-radius: 999px;
+  background: #0088cc;
+  transition: width 0.22s ease;
+}
+
+.eb-yt-tg-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 18px;
+}
+
+.eb-yt-tg-close-btn {
+  appearance: none;
+  min-height: 46px;
+  padding: 0 22px;
+  border-radius: 999px;
+  border: 1px solid rgba(128, 128, 128, 0.3);
+  background: transparent;
+  color: inherit;
+  font: 600 17px/1 system-ui, -apple-system, "Segoe UI", sans-serif;
+  cursor: pointer;
+}
+
+.eb-yt-tg-close-btn:hover {
+  border-color: #0088cc;
+}

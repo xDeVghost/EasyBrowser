@@ -1,0 +1,94 @@
+{
+  "manifest_version": 2,
+  "name": "EasyBrowser Core",
+  "version": "1.14.0",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "hidden": true,
+  "chrome_settings_overrides": {
+    "homepage": "home.xhtml"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "core@easybrowser.local"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.google.com/search*",
+        "https://www.google.ru/search*",
+        "https://google.com/search*",
+        "https://google.ru/search*"
+      ],
+      "css": [
+        "google-clean.css"
+      ],
+      "js": [
+        "google-clean.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://www.youtube.com/*",
+        "https://m.youtube.com/*"
+      ],
+      "css": [
+        "youtube-telegram.css"
+      ],
+      "js": [
+        "youtube-telegram.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://web.telegram.org/*",
+        "https://web.whatsapp.com/*"
+      ],
+      "css": [
+        "telegram-web-sender.css"
+      ],
+      "js": [
+        "telegram-web-sender.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "css": [
+        "scrollbar-wide.css"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "experiment_apis": {
+    "easyBrowser": {
+      "schema": "schema.json",
+      "parent": {
+        "scopes": [
+          "addon_parent"
+        ],
+        "script": "api.js",
+        "paths": [
+          [
+            "easyBrowser"
+          ]
+        ]
+      }
+    }
+  },
+  "background": {
+    "scripts": [
+      "background.js"
+    ]
+  }
+}

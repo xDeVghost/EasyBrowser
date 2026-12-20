@@ -1,0 +1,380 @@
+/* EasyBrowser Stage 5: Clean Google Search UI (AI Overview + Fallback) */
+
+html.eb-google-clean {
+  color-scheme: light dark;
+  --eb-bg: #f5f5f7;
+  --eb-fg: #1d1d1f;
+  --eb-muted: rgba(29, 29, 31, 0.56);
+  --eb-card-bg: rgba(255, 255, 255, 0.96);
+  --eb-surface: rgba(255, 255, 255, 0.92);
+  --eb-hairline: rgba(0, 0, 0, 0.08);
+  --eb-shadow-lg: rgba(0, 0, 0, 0.08);
+  --eb-shadow-sm: rgba(0, 0, 0, 0.04);
+  --eb-accent: #007aff;
+  --eb-accent-hover: #0066d6;
+  --eb-badge-bg: rgba(0, 122, 255, 0.11);
+  --eb-badge-fg: #0066d6;
+  background: var(--eb-bg) !important;
+  overflow-x: hidden !important;
+}
+
+@media (prefers-color-scheme: dark) {
+  html.eb-google-clean {
+    --eb-bg: #1c1d22;
+    --eb-fg: #f4f4f7;
+    --eb-muted: rgba(244, 244, 247, 0.6);
+    --eb-card-bg: rgba(38, 40, 49, 0.96);
+    --eb-surface: rgba(46, 49, 60, 0.94);
+    --eb-hairline: rgba(255, 255, 255, 0.12);
+    --eb-shadow-lg: rgba(0, 0, 0, 0.36);
+    --eb-shadow-sm: rgba(0, 0, 0, 0.22);
+    --eb-badge-bg: rgba(10, 132, 255, 0.2);
+    --eb-badge-fg: #66b2ff;
+  }
+}
+
+html.eb-google-clean body {
+  margin: 0 !important;
+  padding: 0 !important;
+  min-height: 100vh !important;
+  background:
+    radial-gradient(circle at 18% 15%, rgba(0, 122, 255, 0.06), transparent 46%),
+    radial-gradient(circle at 82% 80%, rgba(52, 199, 89, 0.05), transparent 46%),
+    var(--eb-bg) !important;
+  color: var(--eb-fg) !important;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif !important;
+}
+
+/* Hide all native Google clutter while clean mode is active */
+html.eb-google-clean body > *:not(#eb-google-stage) {
+  display: none !important;
+}
+
+#eb-google-stage {
+  display: none;
+}
+
+html.eb-google-clean #eb-google-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  min-height: 100vh;
+  padding: 28px 20px 48px;
+  box-sizing: border-box;
+  gap: 20px;
+}
+
+#eb-google-stage * {
+  box-sizing: border-box;
+}
+
+/* Top search bar inside clean view */
+.eb-search-bar {
+  width: min(760px, 100%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 8px 7px 22px;
+  border-radius: 999px;
+  background: var(--eb-card-bg);
+  box-shadow:
+    0 10px 28px -6px var(--eb-shadow-lg),
+    0 2px 8px -2px var(--eb-shadow-sm),
+    inset 0 0 0 1px var(--eb-hairline);
+}
+
+.eb-search-bar:focus-within {
+  box-shadow:
+    0 14px 36px -6px rgba(0, 122, 255, 0.16),
+    inset 0 0 0 2px var(--eb-accent);
+}
+
+.eb-search-input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--eb-fg);
+  font: 500 20px/1.35 system-ui, -apple-system, "Segoe UI", sans-serif;
+  outline: none;
+}
+
+.eb-search-input::placeholder {
+  color: var(--eb-muted);
+}
+
+.eb-search-submit {
+  min-height: 48px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--eb-accent);
+  color: #ffffff;
+  font: 600 18px/1 system-ui, -apple-system, "Segoe UI", sans-serif;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  transition: background-color 0.15s ease, transform 0.12s ease;
+}
+
+.eb-search-submit:hover {
+  background: var(--eb-accent-hover);
+}
+
+.eb-search-submit:active {
+  transform: scale(0.97);
+}
+
+/* Main answer card */
+.eb-answer-card {
+  width: min(760px, 100%);
+  background: var(--eb-card-bg);
+  color: var(--eb-fg);
+  border-radius: 24px;
+  padding: 28px 32px;
+  box-shadow:
+    0 16px 44px -8px var(--eb-shadow-lg),
+    0 4px 14px -2px var(--eb-shadow-sm),
+    inset 0 0 0 1px var(--eb-hairline);
+}
+
+.eb-badge-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.eb-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--eb-badge-bg);
+  color: var(--eb-badge-fg);
+  font: 600 15px/1.2 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.eb-query-heading {
+  margin: 0 0 18px;
+  font: 700 28px/1.25 system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--eb-fg);
+  letter-spacing: -0.015em;
+}
+
+/* Loading state */
+.eb-loading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 0;
+  font: 500 20px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--eb-muted);
+}
+
+.eb-spinner {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 3px solid var(--eb-hairline);
+  border-top-color: var(--eb-accent);
+  animation: ebSpin 0.8s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes ebSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Large readable AI Overview text */
+.eb-ai-content {
+  font: 400 21px/1.65 system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--eb-fg);
+}
+
+.eb-ai-content p {
+  margin: 0 0 16px;
+}
+
+.eb-ai-content p:last-child,
+.eb-ai-content ul:last-child,
+.eb-ai-content ol:last-child {
+  margin-bottom: 0;
+}
+
+.eb-ai-content h3,
+.eb-ai-content h4 {
+  margin: 22px 0 10px;
+  font: 700 22px/1.35 system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--eb-fg);
+}
+
+.eb-ai-content ul,
+.eb-ai-content ol {
+  margin: 0 0 16px;
+  padding-left: 26px;
+}
+
+.eb-ai-content li {
+  margin-bottom: 10px;
+}
+
+.eb-ai-content strong,
+.eb-ai-content b {
+  font-weight: 700;
+}
+
+.eb-ai-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 14px 0;
+  font-size: 18px;
+}
+
+.eb-ai-content th,
+.eb-ai-content td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--eb-hairline);
+  text-align: left;
+}
+
+/* Weather & structured widget card */
+.eb-weather-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.eb-weather-main {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.eb-weather-icon {
+  width: 68px;
+  height: 68px;
+  object-fit: contain;
+}
+
+.eb-weather-temp {
+  font: 700 54px/1.05 system-ui, -apple-system, "Segoe UI", sans-serif;
+  letter-spacing: -0.02em;
+}
+
+.eb-weather-cond {
+  font: 600 22px/1.3 system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--eb-fg);
+}
+
+.eb-weather-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  font: 500 18px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--eb-muted);
+}
+
+.eb-widget-slot {
+  font-size: 20px;
+  line-height: 1.55;
+  overflow-x: auto;
+}
+
+/* Fallback organic result card */
+.eb-fallback-domain {
+  font: 600 16px/1.3 system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--eb-muted);
+  margin-bottom: 6px;
+}
+
+.eb-fallback-title {
+  margin: 0 0 12px;
+  font: 700 25px/1.3 system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--eb-fg);
+}
+
+.eb-fallback-snippet {
+  margin: 0 0 22px;
+  font: 400 20px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--eb-fg);
+}
+
+.eb-open-link-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 54px;
+  padding: 0 26px;
+  border-radius: 999px;
+  background: var(--eb-accent);
+  color: #ffffff !important;
+  text-decoration: none !important;
+  font: 600 19px/1 system-ui, -apple-system, "Segoe UI", sans-serif;
+  box-shadow: 0 8px 20px rgba(0, 122, 255, 0.25);
+  transition: background-color 0.15s ease, transform 0.12s ease;
+}
+
+.eb-open-link-btn:hover {
+  background: var(--eb-accent-hover);
+}
+
+.eb-open-link-btn:active {
+  transform: scale(0.97);
+}
+
+/* Footer toggle to inspect full Google SERP */
+.eb-stage-footer {
+  width: min(760px, 100%);
+  display: flex;
+  justify-content: center;
+}
+
+.eb-secondary-btn {
+  min-height: 46px;
+  padding: 0 20px;
+  border-radius: 999px;
+  border: 1px solid var(--eb-hairline);
+  background: var(--eb-surface);
+  color: var(--eb-fg);
+  font: 600 16px/1 system-ui, -apple-system, "Segoe UI", sans-serif;
+  cursor: pointer;
+  transition: border-color 0.15s ease, transform 0.12s ease;
+}
+
+.eb-secondary-btn:hover {
+  border-color: var(--eb-accent);
+}
+
+.eb-secondary-btn:active {
+  transform: scale(0.97);
+}
+
+/* Floating button to return to clean view when viewing full Google page */
+#eb-restore-clean-btn {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 2147483647;
+  min-height: 48px;
+  padding: 0 20px;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  background: #007aff;
+  color: #ffffff;
+  font: 600 16px/1 system-ui, -apple-system, "Segoe UI", sans-serif;
+  box-shadow: 0 10px 28px rgba(0, 122, 255, 0.32);
+  cursor: pointer;
+}
+
+html.eb-google-clean #eb-restore-clean-btn {
+  display: none !important;
+}

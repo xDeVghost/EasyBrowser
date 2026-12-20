@@ -1,0 +1,22 @@
+diff --git a/browser/components/BrowserComponents.manifest b/browser/components/BrowserComponents.manifest
+--- a/browser/components/BrowserComponents.manifest
++++ b/browser/components/BrowserComponents.manifest
+@@ -12,6 +12,8 @@
+ category first-startup-new-profile resource:///modules/AboutNewTabResourceMapping.sys.mjs AboutNewTabResourceMapping.firstStartupNewProfile
+ 
+ # Browser global components initializing before UI startup
++category browser-before-ui-startup moz-src:///browser/components/custom/EasyBrowserRouting.sys.mjs EasyBrowserRouting.init
++category browser-quit-application-granted moz-src:///browser/components/custom/EasyBrowserRouting.sys.mjs EasyBrowserRouting.uninit
+ category browser-before-ui-startup moz-src:///browser/components/sessionstore/SessionStore.sys.mjs SessionStore.init
+ category browser-before-ui-startup resource:///modules/BuiltInThemes.sys.mjs BuiltInThemes.maybeInstallActiveBuiltInTheme
+ #ifdef MOZ_NORMANDY
+@@ -196,6 +198,9 @@
+ category browser-first-window-ready resource://gre/modules/SandboxUtils.sys.mjs SandboxUtils.observeContentSandboxPref
+ #endif
+ 
++category browser-before-ui-startup moz-src:///browser/components/custom/EasyBrowserShell.sys.mjs EasyBrowserShell.configure
++category browser-window-load moz-src:///browser/components/custom/EasyBrowserShell.sys.mjs EasyBrowserShell.initWindow
++category browser-idle-startup moz-src:///browser/components/custom/EasyBrowserStartup.sys.mjs EasyBrowserStartup.init
+ category browser-idle-startup moz-src:///browser/components/places/PlacesUIUtils.sys.mjs PlacesUIUtils.unblockToolbars
+ category browser-idle-startup resource:///modules/BuiltInThemes.sys.mjs BuiltInThemes.ensureBuiltInThemes
+ category browser-idle-startup resource://gre/modules/RFPHelper.sys.mjs RFPHelper.init

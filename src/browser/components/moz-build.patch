@@ -1,0 +1,11 @@
+diff --git a/browser/components/moz.build b/browser/components/moz.build
+--- a/browser/components/moz.build
++++ b/browser/components/moz.build
+@@ -34,6 +34,7 @@
+     "controlcenter",
+     "miniwindow",
+     "customizableui",
++    "custom",
+     "customkeys",
+     "downloads",
+     "enterprisepolicies",

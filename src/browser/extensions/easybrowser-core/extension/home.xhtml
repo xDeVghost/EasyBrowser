@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <title>Орбита — Главный экран</title>
+  <link rel="icon" type="image/png" href="icons/icon-48.png" />
+  <link rel="stylesheet" href="orbit.css" />
+  <script defer="defer" src="intent-router.js"></script>
+  <script defer="defer" src="home.js"></script>
+</head>
+<body>
+  <header class="orbit-topbar" aria-label="Настройки поиска и сети">
+    <button id="net-help-btn" class="net-help-btn" type="button">
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+        <polyline points="21 3 21 9 15 9" />
+      </svg>
+      <span>Не работает интернет</span>
+    </button>
+
+    <div class="orbit-topbar-right">
+      <div class="search-mode-toggle" role="group" aria-label="Режим поиска">
+        <button id="mode-ai-btn" class="mode-pill is-active" type="button" aria-pressed="true">ИИ-ответы</button>
+        <button id="mode-sites-btn" class="mode-pill" type="button" aria-pressed="false">Сайты</button>
+      </div>
+
+      <div class="vpn-dropdown-wrap">
+        <button id="vpn-toggle-btn" class="vpn-toggle-btn" type="button" aria-expanded="false" aria-controls="vpn-popover">
+          <span id="vpn-dot" class="vpn-dot" aria-hidden="true"></span>
+          <span id="vpn-toggle-label">Ввести свой ключ ВПН</span>
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 9l6 6 6-6" />
+          </svg>
+        </button>
+
+        <div id="vpn-popover" class="vpn-popover" hidden="hidden">
+          <div class="vpn-status-line">
+            <span id="vpn-status-dot" class="vpn-dot" aria-hidden="true"></span>
+            <span id="vpn-status-text">Подключаем встроенный WARP…</span>
+          </div>
+
+          <div id="vpn-saved-card" class="vpn-saved-card" hidden="hidden">
+            <div class="vpn-saved-head">
+              <div class="vpn-saved-meta">
+                <div class="vpn-saved-title-row">
+                  <span id="vpn-saved-name" class="vpn-saved-name"></span>
+                  <span id="vpn-saved-badge" class="vpn-saved-badge">Включён</span>
+                </div>
+                <div id="vpn-saved-sub" class="vpn-saved-sub"></div>
+                <div id="vpn-saved-masked" class="vpn-saved-masked"></div>
+              </div>
+            </div>
+            <div class="vpn-saved-actions">
+              <button id="vpn-power-btn" class="action-btn vpn-power-btn" type="button">Отключить</button>
+              <button id="vpn-delete-btn" class="vpn-delete-btn" type="button" aria-label="Удалить ключ ВПН" title="Удалить ключ">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="3 6 5 6 21 6" />
+                  <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+                  <path d="M10 11v6" />
+                  <path d="M14 11v6" />
+                  <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <form id="vpn-key-form" class="vpn-key-form" novalidate="novalidate">
+            <input
+              id="vpn-key-input"
+              type="text"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="vless://... или socks5://..."
+              aria-label="Ключ ВПН"
+            />
+            <div class="vpn-form-actions">
+              <button id="vpn-apply-btn" class="action-btn action-btn-primary" type="submit">Применить</button>
+              <button id="vpn-reset-btn" class="action-btn" type="button" hidden="hidden">Вернуть WARP</button>
+              <button id="vpn-retry-btn" class="action-btn" type="button" hidden="hidden">Повторить WARP</button>
+            </div>
+            <p id="vpn-feedback" class="vpn-feedback" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="orbit-stage">
+    <h1 class="orbit-title">Орбита</h1>
+
+    <nav id="orbit-nav" class="orbit-stage-nav" aria-label="Быстрые сайты">
+      <div id="orbit-top" class="orbit-arc orbit-arc-top"></div>
+
+      <section class="orbit-center" aria-label="Поиск и открытие сайтов">
+        <form id="intent-form" class="intent-capsule">
+          <input
+            id="intent-input"
+            type="text"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="Напишите, что открыть или узнать..."
+            aria-label="Что открыть или найти"
+          />
+          <button id="clear-btn" class="clear-btn" type="button" aria-label="Очистить" hidden="hidden">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+          <button id="voice-btn" class="voice-btn" type="button" aria-label="Нажмите и говорите" aria-pressed="false" title="Нажмите и говорите" hidden="hidden">
+            <svg xmlns="http://www.w3.org/2000/svg" width="56" height="34" viewBox="0 0 80 48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="11" y="14" width="10" height="17" rx="5" fill="currentColor" stroke="none" />
+              <path d="M8.5 23.5v3.5a7.5 7.5 0 0 0 15 0v-3.5" stroke-width="2.3" />
+              <line x1="16" y1="34.5" x2="16" y2="40.5" stroke-width="2.3" />
+              <line x1="10.5" y1="40.5" x2="21.5" y2="40.5" stroke-width="2.5" />
+              <path d="M38.5 17a15 15 0 0 0 0 21" stroke-width="2.3" />
+              <path d="M44 20.5a10 10 0 0 0 0 14" stroke-width="2.3" />
+              <path d="M64.5 7L51 24.5h8.5v3.5l8 2.8-8 2.2v7l10.5-1.2" stroke-width="2.4" />
+              <circle cx="65" cy="17.5" r="2.1" stroke-width="2" />
+            </svg>
+          </button>
+          <button id="intent-submit-btn" class="submit-btn" type="submit">
+            <span id="submit-label">Узнать</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14" />
+              <path d="M13 5l7 7-7 7" />
+            </svg>
+          </button>
+          <div id="auto-progress" class="auto-progress"></div>
+        </form>
+        <p id="intent-hint" class="intent-hint" aria-live="polite"></p>
+      </section>
+
+      <div id="orbit-bottom" class="orbit-arc orbit-arc-bottom">
+        <button id="orbit-add-btn" class="orbit-circle orbit-add" type="button" aria-label="Добавить сайт" title="Добавить или убрать сайт">
+          <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <path d="M12 5v14M5 12h14" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+  </main>
+
+  <div id="catalog-overlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="catalog-title" hidden="hidden">
+    <div class="card">
+      <div class="card-head">
+        <h2 id="catalog-title">Добавить сайты</h2>
+        <p>Нажмите на нужный сервис, чтобы добавить круг на главный экран или убрать его.</p>
+      </div>
+      <div id="catalog-grid" class="catalog-grid"></div>
+      <form id="custom-site-form" class="custom-site-form" novalidate="novalidate">
+        <h3 class="custom-site-title">Добавить свой сайт</h3>
+        <div class="custom-site-row">
+          <input
+            id="custom-site-name"
+            type="text"
+            autocomplete="off"
+            placeholder="Название сайта"
+            aria-label="Название сайта"
+          />
+          <input
+            id="custom-site-url"
+            type="text"
+            autocomplete="off"
+            placeholder="Адрес, например mail.ru"
+            aria-label="Адрес сайта"
+          />
+          <button id="custom-site-add-btn" class="action-btn" type="submit">Добавить</button>
+        </div>
+        <p id="custom-site-error" class="custom-site-error" aria-live="polite"></p>
+      </form>
+      <div class="card-actions">
+        <button id="catalog-close-btn" class="action-btn action-btn-primary" type="button">Готово</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="net-diag-overlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="net-diag-title" hidden="hidden">
+    <div class="card net-diag-card">
+      <h2 id="net-diag-title">Проверяем интернет…</h2>
+      <p id="net-diag-subtitle">Ищем неполадки и пробуем исправить автоматически.</p>
+      <div id="net-diag-progress" class="net-diag-progress">
+        <div class="net-diag-bar"></div>
+      </div>
+      <ul id="net-diag-list" class="net-diag-list" hidden="hidden"></ul>
+      <div class="card-actions">
+        <button id="net-diag-vpn-btn" class="action-btn action-btn-primary" type="button" hidden="hidden">Ввести свой ключ ВПН</button>
+        <button id="net-diag-rerun-btn" class="action-btn" type="button" hidden="hidden">Проверить ещё раз</button>
+        <button id="net-diag-close-btn" class="action-btn" type="button">Закрыть</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="network-setup-overlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="network-setup-title" hidden="hidden">
+    <div class="card">
+      <h2 id="network-setup-title">Настраиваем доступ к YouTube и сайтам</h2>
+      <p id="network-setup-subtitle">Подождите немного, это нужно сделать один раз…</p>
+      <div class="progress-row">
+        <div class="progress-track">
+          <div id="network-progress-fill"></div>
+        </div>
+        <span id="network-progress-percent">0%</span>
+      </div>
+      <div class="card-actions">
+        <button id="network-retry-btn" class="action-btn" type="button" hidden="hidden">Повторить</button>
+        <button id="network-close-btn" class="action-btn" type="button" hidden="hidden">Закрыть</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

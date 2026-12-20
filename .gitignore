@@ -1,3 +1,57 @@
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at http://mozilla.org/MPL/2.0/.
+
+# Upstream Zen / Surfer build directories
+.dotbuild/
+engine/
+firefox-*/
+node_modules/
+.surfer/
+.tokens-studio/
+
+__pycache__/
+dist/
+dist-release/
+
+windsign-temp/
+venv/
+
+!firefox-cache/
+win-cross/
+
+!firefox-patches/
+target/
+.vscode/
+
+locales/firefox-l10n/
+
+!src/toolkit/themes/shared/design-system/dist/
 .DS_Store
 Thumbs.db
 *.tmp
+
+mozconfig
+
+build/signing/env/
+build/signing/nss_config/
+build/signing/cert.pem
+build/signing/private_key.pem
+build/signing/private_key.p12
+
+bloat-dump.log
+ff_dev.log
+*.log
+
+# EasyBrowser local dev profiles, tools, runtime configs, secrets, and binaries
+.dev-profile/
+.tools/
+usque-config.json
+sing-box*.json
+cookies.txt
+easybrowser/config.json
+*.cer.bak
+*.exe
+*.zip
+*.7z
+!build/windows/mar.exe

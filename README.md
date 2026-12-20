@@ -35,6 +35,15 @@ Windows 10 / 11 (x64) • ~184.3 МБ • Установка без прав а�
    Если Windows SmartScreen покажет предупреждение для неподписанного файла, нажмите **«Подробнее» → «Выполнить в любом случае»**.
 3. Нажмите **«Установить»** — программа установится без прав администратора в `%LOCALAPPDATA%\EasyBrowser`, создаст ярлык **«Интернет (EasyBrowser)»** на Рабочем столе и в меню «Пуск». Удалить браузер можно штатно через **«Программы и компоненты»**.
 
+## Разработка и сборка
+
+Хотите доработать фичи или собрать EasyBrowser из исходников? Смотрите подробную инструкцию в **[BUILD.md](BUILD.md)**.
+
+Основные модули EasyBrowser находятся здесь:
+- [`src/browser/components/custom/`](src/browser/components/custom/) — системные модули оболочки, конфигурации, роутинга, ByeDPI, WARP/`sing-box`, YouTube → WhatsApp/Telegram и сертификатов Минцифры.
+- [`src/browser/extensions/easybrowser-core/extension/`](src/browser/extensions/easybrowser-core/extension/) — главный экран «Орбита», Intent Router, очистка Google AI, кнопки YouTube и широкий скроллбар.
+- [`scripts/easybrowser/`](scripts/easybrowser/) — скрипты упаковки портативного ZIP и NSIS-установщика.
+
 ## Лицензия
 
 EasyBrowser основан на [Zen Browser](https://github.com/zen-browser/desktop) / Firefox и распространяется под лицензией **MPL-2.0** (см. [LICENSE](LICENSE)).
